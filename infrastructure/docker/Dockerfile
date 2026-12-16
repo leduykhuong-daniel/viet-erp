@@ -4,7 +4,7 @@
 # ============================================================
 
 # ── Stage 1: Dependencies ────────────────────────────────────
-FROM node:20-alpine AS deps
+FROM node:22-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -29,7 +29,7 @@ COPY apps/*/package.json ./apps/
 RUN npm ci --prefer-offline
 
 # ── Stage 2: Builder ─────────────────────────────────────────
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -49,7 +49,7 @@ RUN if [ -f "apps/${APP_NAME}/prisma/schema.prisma" ]; then \
 RUN npx turbo build --filter=${APP_NAME}
 
 # ── Stage 3: Runner ──────────────────────────────────────────
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 RUN apk add --no-cache libc6-compat dumb-init
 
 WORKDIR /app

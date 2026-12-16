@@ -24,7 +24,7 @@ on:
           - compliance
 
 env:
-  NODE_VERSION: '20'
+  NODE_VERSION: '22'
   TEST_BASE_URL: ${{ secrets.TEST_BASE_URL || 'http://localhost:3000' }}
 
 jobs:

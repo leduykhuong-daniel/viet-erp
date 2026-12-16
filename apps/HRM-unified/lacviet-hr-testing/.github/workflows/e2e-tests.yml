@@ -33,7 +33,7 @@ on:
           - spike
 
 env:
-  NODE_VERSION: '20'
+  NODE_VERSION: '22'
   BASE_URL: ${{ secrets.TEST_BASE_URL || 'http://localhost:3000' }}
   TEST_EMAIL: ${{ secrets.TEST_EMAIL || 'test@company.com' }}
   TEST_PASSWORD: ${{ secrets.TEST_PASSWORD || 'TestP@ss123!' }}

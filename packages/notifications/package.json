@@ -18,7 +18,7 @@
   "author": "VietERP Team",
   "license": "MIT",
   "dependencies": {
-    "ws": "^8.14.2"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@types/node": "^20.10.6",
