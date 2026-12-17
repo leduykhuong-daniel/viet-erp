@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@vierp/shared": "*",
-    "zod": "^3.22.0",
+    "zod": "^4.6.6",
     "jose": "^5.2.0"
   },
   "devDependencies": {

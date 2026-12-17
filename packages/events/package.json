@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "nats": "^2.19.0",
-    "zod": "^3.22.0",
+    "zod": "^4.6.6",
     "@vierp/shared": "*"
   },
   "devDependencies": {

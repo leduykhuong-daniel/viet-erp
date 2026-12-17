@@ -126,7 +126,7 @@ export const PaymentCompletedSchema = z.object({
   paymentMethod: z.enum(['credit_card', 'bank_transfer', 'wallet', 'cash_on_delivery', 'other']),
   transactionId: z.string().optional(),
   paymentGateway: z.string().optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type PaymentCompleted = z.infer<typeof PaymentCompletedSchema>;
