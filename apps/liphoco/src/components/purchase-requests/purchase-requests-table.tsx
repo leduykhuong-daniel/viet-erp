@@ -10,7 +10,7 @@ interface PurchaseRequestRow {
   prNo: string;
   requestedBy: string | null;
   approvedBy: string | null;
-  requiredDate: string;
+  requiredDate: string | null;
   workOrderRef: string | null;
   status: string;
   _count: { items: number };

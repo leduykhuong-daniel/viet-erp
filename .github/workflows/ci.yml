@@ -25,6 +25,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
       - run: npm ci --legacy-peer-deps
+      - run: npm run db:generate -w @vierp/database
       - run: npx turbo lint
 
   typecheck:
@@ -37,6 +38,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
       - run: npm ci --legacy-peer-deps
+      - run: npm run db:generate -w @vierp/database
       - run: npx turbo typecheck
 
   test:
@@ -65,6 +67,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
       - run: npm ci --legacy-peer-deps
+      - run: npm run db:generate -w @vierp/database
       - run: npx turbo test
 
   build:
@@ -78,6 +81,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
       - run: npm ci --legacy-peer-deps
+      - run: npm run db:generate -w @vierp/database
       - run: npx turbo build
 
   # ═══════════════════════════════════════════════════════════════
@@ -110,6 +114,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
       - run: npm ci --legacy-peer-deps
+      - run: npm run db:generate -w @vierp/database
       - name: Run tests with coverage
         run: npx turbo test -- --coverage
       - name: Upload coverage to Codecov
@@ -129,6 +134,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
       - run: npm ci --legacy-peer-deps
+      - run: npm run db:generate -w @vierp/database
       - name: npm audit (critical vulnerabilities)
         run: npm audit --audit-level=critical
         continue-on-error: true

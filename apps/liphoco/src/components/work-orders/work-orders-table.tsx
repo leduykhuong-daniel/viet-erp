@@ -13,7 +13,7 @@ interface WorkOrderRow {
   qtyProduced: number;
   qtyToProduce: number;
   status: string;
-  plannedStart: string;
+  plannedStart: string | null;
   customerName: string | null;
   _count: { jobCards: number };
 }

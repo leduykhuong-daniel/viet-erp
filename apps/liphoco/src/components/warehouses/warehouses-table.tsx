@@ -5,7 +5,7 @@ import Badge from '@/components/ui/badge';
 
 interface WarehouseRow {
   id: string;
-  code: string;
+  code: string | null;
   name: string;
   warehouseType: string;
   _count: { stockLedgers: number };

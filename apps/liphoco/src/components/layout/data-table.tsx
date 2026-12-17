@@ -17,7 +17,7 @@ interface DataTableProps<T> {
   emptyMessage?: string;
 }
 
-export default function DataTable<T extends Record<string, unknown>>({
+export default function DataTable<T extends object>({
   columns,
   data,
   keyField = 'id',
@@ -49,7 +49,7 @@ export default function DataTable<T extends Record<string, unknown>>({
           ) : (
             data.map((row, idx) => (
               <tr
-                key={String(row[keyField] ?? idx)}
+                key={String((row as Record<string, unknown>)[keyField] ?? idx)}
                 onClick={() => onRowClick?.(row)}
                 className={cn(
                   'transition-colors',
@@ -58,7 +58,7 @@ export default function DataTable<T extends Record<string, unknown>>({
               >
                 {columns.map((col) => (
                   <td key={col.key} className={cn('px-4 py-3 text-sm', col.className)}>
-                    {col.render ? col.render(row) : String(row[col.key] ?? '—')}
+                    {col.render ? col.render(row) : String((row as Record<string, unknown>)[col.key] ?? '—')}
                   </td>
                 ))}
               </tr>

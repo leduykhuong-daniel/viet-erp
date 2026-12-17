@@ -114,6 +114,7 @@ jobs:
           node-version: 22
           cache: 'npm'
       - run: npm ci
+      - run: npm run db:generate -w @vierp/database
       - run: npx turbo lint typecheck test
 
   # ── Build & Push Docker Images ─────────────────────────────

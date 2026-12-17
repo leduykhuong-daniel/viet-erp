@@ -13,7 +13,7 @@ interface QuotationRow {
   itemDescription: string | null;
   sellPriceUsd: number | null;
   pricePerKgUsd: number | null;
-  validUntil: string;
+  validUntil: string | null;
   status: string;
 }
 
